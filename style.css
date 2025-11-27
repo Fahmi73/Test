@@ -6,11 +6,19 @@
 
 body {
     background-color: #D2DCB6;
-    color: #333;
+    color: #F1F3E0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px/28px;
     background-size: cover;
+    font-family: "Varela Round", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 
+
+}
+
+body::-webkit-scrollbar {
+    display: none;
 }
 
 .container {
@@ -27,16 +35,18 @@ body {
     position: relative;
 }
 
-.header .judul {
+.header h4 {
     font-size: 40px;
     font-weight: bold;
+    height: 50%;
 }
 
 .header ul {
-    justify-content: space-evenly;
+    justify-content: space-between;
     display: flex;
     align-items: center;
 }
+
 
 .header ul li {
     text-decoration: none;
@@ -46,16 +56,19 @@ body {
 }
 
 .header ul li a {
+    font-size: 1rem;
     text-decoration: none;
-    color: salmon;
+    color: #F1F3E0;
     margin: 5px;
+    transition: 400ms ease;
     padding: 3px;
 }
 
 .header ul li a:hover {
-    background-color: springgreen;
-    color: blue;
-    width: auto;
+    /* background-color: springgreen; */
+    color: #435663;
+    cursor: pointer;
+    transform: scale(1.2);
 }
 
 .menuToggle {
@@ -68,8 +81,10 @@ body {
 
 .menuToggle span {
     width: 28px;
+    transition: all 400ms;
     background-color: #333;
     border: 2px solid;
+    border-radius: 3px;
     z-index: 3;
 }
 
@@ -81,18 +96,33 @@ body {
     z-index: 4;
 }
 
+.menuToggle input:checked~span:nth-child(2) {
+    transform: rotate(45deg) translate(3px, 3px);
+}
+
+.menuToggle input:checked~span:nth-child(3) {
+    transform: scale(0);
+}
+
+.menuToggle input:checked~span:nth-child(4) {
+    transform: rotate(-45deg) translate(-1px, 0.3px);
+}
+
+
 .hero {
     background-image: url(img/Pict1.png);
     height: 280px;
     background-size: cover;
     background-position: 0, -60px;
-    border-top: 5px solid lightgreen;
-    border-bottom: 5px solid lightgreen;
+    /* border-radius: 10px; */
+    border-top: 5px solid #F1F3E0;
+    border-bottom: 5px solid #F1F3E0;
 }
 
 .content {
     padding: 20px;
 }
+
 
 .judulArtikel {
     font-size: 28px;
@@ -133,35 +163,46 @@ body {
     }
 
     .container {
-        max-width: 100%;
+        max-width: 99.9%;
         margin: 0;
         background-color: #778873;
-        border-radius: 10px;
+        border-radius: 15px;
     }
 
     .header {
+        position: fixed;
+        background-color: #778873;
+        width: calc(100% - 5px);
+        height: 84px;
+        box-sizing: border-box;
+        border-top-right-radius: 10px;
+        border-top-left-radius: 10px;
+        border-bottom: 5px solid #F1F3E0;
+        border-top: 3px solid #F1F3E0;
         display: flex;
     }
 
+
     .header ul {
-        height: 100vh;
-        padding: 20px;
+        height: 300px;
+        padding: 10px;
         z-index: 2;
-        width: 25%;
+        width: 100px;
         background-color: #778873;
         position: fixed;
         flex-direction: column;
-        top: 0;
+        top: 84px;
         opacity: 0;
         right: 0;
         transform: translateX(100%);
-        transition: 200ms;
+        transition: 400ms;
         border: 2px solid;
-        border-radius: 10px;
     }
 
-    .header ul li,
     .header ul li a {
+        height: 300px;
+        justify-content: center;
+        align-items: center;
         text-align: center;
         color: #F1F3E0;
     }
@@ -176,9 +217,27 @@ body {
     }
 
     .hero {
-        border-top: 5px solid #F1F3E0;
         border-bottom: 5px solid #F1F3E0;
+        border-top-right-radius: 10px;
+        border-top-left-radius: 10px;
     }
 
-    .footer {}
+    .footer {
+        border-radius: 10px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        background-color: #778873;
+        overflow-x: hidden;
+        color: #F1F3E0;
+    }
+
+    .container {
+        max-width: 99.9%;
+        margin: 0;
+        background-color: #778873;
+        border-radius: 15px;
+    }
 }
